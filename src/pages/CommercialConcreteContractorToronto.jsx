@@ -155,6 +155,9 @@ export default function CommercialConcreteContractorToronto() {
               </div>
             ))}
           </div>
+          <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.5)', marginTop: 24, lineHeight: 1.6 }}>
+            Need ready-mix supply direct to site? See <a href="/ready-mix-concrete-delivery-toronto/" style={{ color: ACCENT }}>ready-mix delivery</a>, or explore <a href="/concrete-contractor-toronto/" style={{ color: ACCENT }}>full-service contracting</a>.
+          </p>
         </div>
       </section>
 

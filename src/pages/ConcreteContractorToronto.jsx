@@ -174,6 +174,9 @@ export default function ConcreteContractorToronto() {
               </div>
             ))}
           </div>
+          <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.5)', marginTop: 24, lineHeight: 1.6 }}>
+            Explore our specialty services: <a href="/concrete-driveway-toronto/" style={{ color: ACCENT }}>driveways</a>, <a href="/concrete-repair-toronto/" style={{ color: ACCENT }}>repairs</a>, <a href="/stamped-concrete-toronto/" style={{ color: ACCENT }}>stamped concrete</a>, and <a href="/commercial-concrete-contractor-toronto/" style={{ color: ACCENT }}>commercial contracting</a>.
+          </p>
         </div>
       </section>
 

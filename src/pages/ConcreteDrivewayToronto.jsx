@@ -182,6 +182,9 @@ export default function ConcreteDrivewayToronto() {
               </div>
             ))}
           </div>
+          <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.5)', marginTop: 24, lineHeight: 1.6 }}>
+            Want a decorative finish? See <a href="/stamped-concrete-toronto/" style={{ color: ACCENT }}>stamped concrete</a>. Existing driveway cracked or sunken? Check <a href="/concrete-repair-toronto/" style={{ color: ACCENT }}>concrete repair</a>.
+          </p>
         </div>
       </section>
 
