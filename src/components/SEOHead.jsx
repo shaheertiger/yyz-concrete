@@ -22,20 +22,7 @@ export function makeService(name, description, url) {
     name,
     description,
     url: `${SITE}${url}`,
-    provider: {
-      '@type': 'LocalBusiness',
-      '@id': SITE,
-      name: 'YYZ Concrete',
-      telephone: '647-465-1114',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '200 Rexdale Blvd',
-        addressLocality: 'Etobicoke',
-        addressRegion: 'ON',
-        postalCode: 'M9W 1R2',
-        addressCountry: 'CA',
-      },
-    },
+    provider: { '@id': SITE },
     areaServed: { '@type': 'City', name: 'Toronto' },
   };
 }
@@ -52,7 +39,7 @@ export function makeFAQ(faqs) {
   };
 }
 
-export default function SEOHead({ title, description, canonical, ogImage, schemas = [] }) {
+export default function SEOHead({ title, description, canonical, ogImage, schemas = [], noindex = false }) {
   const url = `${SITE}${canonical}`;
   const image = ogImage || `${SITE}/og-image.png`;
 
@@ -61,6 +48,7 @@ export default function SEOHead({ title, description, canonical, ogImage, schema
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {noindex && <meta name="robots" content="noindex, follow" />}
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />

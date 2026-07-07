@@ -219,6 +219,9 @@ export default function ReadyMixDeliveryToronto() {
             </div>
           ))}
         </div>
+        <p className="va-body" style={{ fontSize: 14, color: MUTED, marginTop: 24, lineHeight: 1.6 }}>
+          Pouring it yourself? See our <a href="/concrete-slab-toronto/" style={{ color: ACCENT }}>slab specs</a> or hire our <a href="/concrete-contractor-toronto/" style={{ color: ACCENT }}>full-service contracting</a> crew instead.
+        </p>
       </section>
 
       {/* ── Quote Form ── */}

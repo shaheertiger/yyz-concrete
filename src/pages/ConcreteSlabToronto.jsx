@@ -1,7 +1,7 @@
 import QuoteForm from '../components/QuoteForm';
 import VolumeCalc from '../components/VolumeCalc';
 import AuthorCard from '../components/AuthorCard';
-import SEOHead, { makeBreadcrumb, makeService } from '../components/SEOHead';
+import SEOHead, { makeBreadcrumb, makeService, makeFAQ } from '../components/SEOHead';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { ACCENT, FG, BG, MUTED, BORDER, CONTACTS } from '../constants';
 
@@ -32,6 +32,15 @@ const PROCESS = [
   ['07', 'Joints & Cure', 'Control joints saw-cut or hand-tooled while plastic. Curing compound sprayed immediately. Protect for 7+ days.'],
 ];
 
+const FAQS = [
+  ['How thick should a concrete slab be?', 'Residential slabs are typically 4" (100 mm), garage floors 4–5", and commercial floors 5–8" depending on load — an engineer specifies exact thickness for heavy-duty applications.'],
+  ['Do I need rebar or fibre mesh in my slab?', 'Fibre mesh controls shrinkage cracking in light-duty residential slabs. Rebar is required for garage floors, driveways, and any slab carrying vehicle or structural loads.'],
+  ['How long before I can walk or drive on a new slab?', 'You can walk on a new slab in 24–48 hours. Vehicle traffic should wait 7 days, and the slab reaches full design strength at 28 days.'],
+  ['Do you install a vapour barrier under basement slabs?', 'Yes. We place 10-mil poly under all interior slabs with taped, lapped seams to keep ground moisture out of the concrete.'],
+  ['Can you pour a slab in cold weather?', 'Yes, with cold-weather mix additives, insulated blankets, and extended cure protection. Toronto winter pours are common practice for us.'],
+  ['What does a concrete slab cost in Toronto?', 'Pricing depends on size, thickness, access, and reinforcement — most residential slabs run $8–$14 per square foot. We provide firm quotes after reviewing your site.'],
+];
+
 export default function ConcreteSlabToronto() {
   const mobile = useIsMobile();
   const p = mobile ? '20px' : '64px';
@@ -46,6 +55,7 @@ export default function ConcreteSlabToronto() {
         schemas={[
           makeService('Concrete Slab Toronto', 'Concrete slab installation in Toronto for garages, sheds, basements, patios, and commercial applications. Full base prep, reinforcement, and finishing.', url),
           makeBreadcrumb([{ name: 'Home', href: '/' }, { name: 'Concrete Slab Toronto', href: url }]),
+          makeFAQ(FAQS),
         ]}
       />
       {/* ── Hero ── */}
@@ -136,6 +146,25 @@ export default function ConcreteSlabToronto() {
               <p className="va-body" style={{ fontSize: 14, color: MUTED, lineHeight: 1.6, margin: 0 }}>{desc}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── FAQs ── */}
+      <section style={{ background: '#0a0a0a', color: '#f0eee9' }}>
+        <div style={{ maxWidth: 1400, margin: '0 auto', padding: `${mobile ? '60px' : '100px'} ${p}` }}>
+          <div className="va-mono" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', color: ACCENT, marginBottom: 14 }}>◆ 05 / FAQ</div>
+          <h2 className="va-disp" style={{ fontSize: mobile ? 48 : 80, margin: '0 0 40px', color: '#f0eee9' }}>Common questions.</h2>
+          <div style={{ border: '1px solid rgba(240,238,233,0.12)' }}>
+            {FAQS.map(([q, a], i) => (
+              <div key={i} style={{ padding: mobile ? '24px 20px' : '28px 36px', borderBottom: i < FAQS.length - 1 ? '1px solid rgba(240,238,233,0.12)' : 'none' }}>
+                <h3 className="va-disp" style={{ fontSize: mobile ? 20 : 26, margin: '0 0 10px', color: '#f0eee9' }}>{q}</h3>
+                <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.65)', lineHeight: 1.7, margin: 0 }}>{a}</p>
+              </div>
+            ))}
+          </div>
+          <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.5)', marginTop: 24, lineHeight: 1.6 }}>
+            Noticed cracking or settling in an existing slab? See our <a href="/concrete-repair-toronto/" style={{ color: ACCENT }}>concrete repair services</a>, or check <a href="/ready-mix-concrete-delivery-toronto/" style={{ color: ACCENT }}>ready-mix delivery</a> if you're supplying your own crew.
+          </p>
         </div>
       </section>
 

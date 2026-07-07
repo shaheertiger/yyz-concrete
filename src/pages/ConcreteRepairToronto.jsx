@@ -41,6 +41,15 @@ const APPLICATIONS = [
   { label: 'Parking Lots', desc: 'Joint sealing, partial-depth patching, full-section replacement' },
 ];
 
+const FAQS = [
+  ['Should I repair or replace cracked concrete?', 'Repair works when cracks are isolated, spalling covers under 20–25% of the surface, and the sub-base is solid. Replace when damage is structural, spans multiple panels, or repair cost exceeds 50–60% of a new pour.'],
+  ['How much does concrete repair cost in Toronto?', 'Small crack injection and patching starts in the low hundreds; larger spall repairs or slab lifting run higher. We give a firm price after seeing photos or visiting the site.'],
+  ['Why is my concrete spalling or scaling?', 'Spalling is usually caused by freeze-thaw cycles combined with deicing salt, poor air-entrainment in the original mix, or surface finishing done too early. We match the repair method to the cause.'],
+  ['Can you fix an uneven or sunken slab without replacing it?', 'Often yes — polyurethane foam injection lifts and levels settled slabs (a mudjacking alternative) without the cost or mess of full replacement, as long as the concrete itself is still sound.'],
+  ['How long does a concrete repair take?', 'Most crack injections and patches are same-day. Slab lifting typically takes a few hours. Full panel replacement needs cure time before traffic, usually 7 days.'],
+  ['Do you repair sidewalks that the city has flagged?', 'Yes, including trip-hazard grinding, panel replacement, and permit handling for boulevard work to bring sidewalks into municipal compliance.'],
+];
+
 export default function ConcreteRepairToronto() {
   const mobile = useIsMobile();
   const p = mobile ? '20px' : '64px';
@@ -55,6 +64,7 @@ export default function ConcreteRepairToronto() {
         schemas={[
           makeService('Concrete Repair Toronto', 'Professional concrete repair in Toronto including crack injection, spall patching, slab lifting, and surface restoration for driveways, patios, steps, and sidewalks.', url),
           makeBreadcrumb([{ name: 'Home', href: '/' }, { name: 'Concrete Repair Toronto', href: url }]),
+          makeFAQ(FAQS),
         ]}
       />
       {/* ── Hero ── */}
@@ -139,6 +149,25 @@ export default function ConcreteRepairToronto() {
               </ul>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ── FAQs ── */}
+      <section style={{ background: '#0a0a0a', color: '#f0eee9' }}>
+        <div style={{ maxWidth: 1400, margin: '0 auto', padding: `${mobile ? '60px' : '100px'} ${p}` }}>
+          <div className="va-mono" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', color: ACCENT, marginBottom: 14 }}>◆ 04 / FAQ</div>
+          <h2 className="va-disp" style={{ fontSize: mobile ? 48 : 80, margin: '0 0 40px', color: '#f0eee9' }}>Common questions.</h2>
+          <div style={{ border: '1px solid rgba(240,238,233,0.12)' }}>
+            {FAQS.map(([q, a], i) => (
+              <div key={i} style={{ padding: mobile ? '24px 20px' : '28px 36px', borderBottom: i < FAQS.length - 1 ? '1px solid rgba(240,238,233,0.12)' : 'none' }}>
+                <h3 className="va-disp" style={{ fontSize: mobile ? 20 : 26, margin: '0 0 10px', color: '#f0eee9' }}>{q}</h3>
+                <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.65)', lineHeight: 1.7, margin: 0 }}>{a}</p>
+              </div>
+            ))}
+          </div>
+          <p className="va-body" style={{ fontSize: 14, color: 'rgba(240,238,233,0.5)', marginTop: 24, lineHeight: 1.6 }}>
+            Damage too far gone to repair? See <a href="/concrete-slab-toronto/" style={{ color: ACCENT }}>concrete slab installation</a> or <a href="/concrete-driveway-toronto/" style={{ color: ACCENT }}>driveway replacement</a>.
+          </p>
         </div>
       </section>
 

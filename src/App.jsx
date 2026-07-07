@@ -8,6 +8,9 @@ import ReadyMixDeliveryToronto from './pages/ReadyMixDeliveryToronto';
 import ConcreteSlabToronto from './pages/ConcreteSlabToronto';
 import StampedConcreteToronto from './pages/StampedConcreteToronto';
 import CommercialConcreteContractorToronto from './pages/CommercialConcreteContractorToronto';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -21,6 +24,9 @@ export default function App() {
         <Route path="/concrete-slab-toronto/" element={<ConcreteSlabToronto />} />
         <Route path="/stamped-concrete-toronto/" element={<StampedConcreteToronto />} />
         <Route path="/commercial-concrete-contractor-toronto/" element={<CommercialConcreteContractorToronto />} />
+        <Route path="/privacy-policy/" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service/" element={<TermsOfService />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

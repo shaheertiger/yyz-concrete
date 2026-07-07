@@ -1,6 +1,6 @@
 import QuoteForm from '../components/QuoteForm';
 import AuthorCard from '../components/AuthorCard';
-import SEOHead, { makeBreadcrumb, makeService } from '../components/SEOHead';
+import SEOHead, { makeBreadcrumb, makeService, makeFAQ } from '../components/SEOHead';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { ACCENT, FG, BG, MUTED, BORDER, CONTACTS } from '../constants';
 
@@ -37,6 +37,15 @@ const CARE = [
   ['Repairs', 'Stamp patterns can be matched for small crack repairs. Colour blending is required — always test in an inconspicuous area first.'],
 ];
 
+const FAQS = [
+  ['How much does stamped concrete cost in Toronto?', 'Stamped concrete typically runs $14–$22 per square foot depending on pattern complexity, colour, and site access — more than plain broom-finish concrete but far less than natural stone or pavers.'],
+  ['How long does stamped concrete last?', 'A properly installed and maintained stamped concrete surface lasts 25–30 years. Regular resealing every 2–3 years is the key to longevity.'],
+  ['Does stamped concrete crack?', 'Like any concrete, it can develop hairline shrinkage cracks. Control joints are cut along pattern lines to hide them, and proper base prep minimizes the risk of structural cracking.'],
+  ['Is stamped concrete slippery when wet?', 'Texture from the stamping process provides grip, and we can add slip-resistant additives to the sealer — especially important for pool surrounds and steps.'],
+  ['Can you repair or replace a stamped concrete section?', 'Yes. We can match existing patterns and blend colour for isolated repairs, though a perfect match on weathered concrete isn’t always possible — full replacement is sometimes the cleaner option.'],
+  ['What is the difference between stamped and stained concrete?', 'Stamped concrete creates a textured pattern (stone, brick, wood) pressed into the surface. Staining only changes colour on a smooth or lightly textured slab, with no raised pattern.'],
+];
+
 export default function StampedConcreteToronto() {
   const mobile = useIsMobile();
   const p = mobile ? '20px' : '64px';
@@ -51,6 +60,7 @@ export default function StampedConcreteToronto() {
         schemas={[
           makeService('Stamped Concrete Toronto', 'Decorative stamped concrete installation in Toronto for driveways, patios, walkways, and pool surrounds. Custom patterns and integral colour.', url),
           makeBreadcrumb([{ name: 'Home', href: '/' }, { name: 'Stamped Concrete Toronto', href: url }]),
+          makeFAQ(FAQS),
         ]}
       />
       {/* ── Hero ── */}
@@ -153,6 +163,23 @@ export default function StampedConcreteToronto() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ── FAQs ── */}
+      <section style={{ maxWidth: 1400, margin: '0 auto', padding: `${mobile ? '60px' : '100px'} ${p}` }}>
+        <div className="va-mono" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', color: ACCENT, marginBottom: 14 }}>◆ 05 / FAQ</div>
+        <h2 className="va-disp" style={{ fontSize: mobile ? 48 : 80, margin: '0 0 40px' }}>Common questions.</h2>
+        <div style={{ border: `1px solid ${BORDER}` }}>
+          {FAQS.map(([q, a], i) => (
+            <div key={i} style={{ padding: mobile ? '24px 20px' : '28px 36px', borderBottom: i < FAQS.length - 1 ? `1px solid ${BORDER}` : 'none' }}>
+              <h3 className="va-disp" style={{ fontSize: mobile ? 20 : 26, margin: '0 0 10px' }}>{q}</h3>
+              <p className="va-body" style={{ fontSize: 14, color: MUTED, lineHeight: 1.7, margin: 0 }}>{a}</p>
+            </div>
+          ))}
+        </div>
+        <p className="va-body" style={{ fontSize: 14, color: MUTED, marginTop: 24, lineHeight: 1.6 }}>
+          Prefer a plain broom or exposed-aggregate finish? See our <a href="/concrete-driveway-toronto/" style={{ color: ACCENT }}>concrete driveway</a> and <a href="/concrete-slab-toronto/" style={{ color: ACCENT }}>concrete slab</a> pages, or <a href="/concrete-repair-toronto/" style={{ color: ACCENT }}>repair an existing surface</a>.
+        </p>
       </section>
 
       {/* ── Quote Form ── */}
