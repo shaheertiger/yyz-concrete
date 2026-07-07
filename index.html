@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
 
-  <!-- Default title/description — overridden per-page by react-helmet-async -->
+  <!-- ssr-head-start: replaced at build time by react-helmet-async output for each prerendered page -->
   <title>YYZ Concrete | Ready-Mix Concrete Delivery Toronto & GTA</title>
   <meta name="description" content="YYZ Concrete delivers ready-mix concrete across Toronto & GTA from our Etobicoke plant. Same-day dispatch on 90% of orders. Call (647) 465-1114 for a free quote." />
   <link rel="canonical" href="https://yyzconcrete.com/" />
@@ -25,6 +25,7 @@
   <meta name="twitter:title" content="YYZ Concrete | Ready-Mix Concrete Delivery Toronto & GTA" />
   <meta name="twitter:description" content="Same-day ready-mix concrete delivery across the GTA. 60-truck fleet, CSA-certified mixes, free estimates." />
   <meta name="twitter:image" content="https://yyzconcrete.com/og-image.png" />
+  <!-- ssr-head-end -->
 
   <!-- Preconnect for fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,9 +97,12 @@
     ]
   }
   </script>
+
+  <!-- ssr-schema-start: replaced at build time with each page's JSON-LD (Service, Breadcrumb, FAQ) -->
+  <!-- ssr-schema-end -->
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+  <div id="root"><!--ssr-outlet--></div>
+  <script type="module" src="/src/entry-client.jsx"></script>
 </body>
 </html>
