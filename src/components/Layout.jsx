@@ -124,7 +124,7 @@ export default function Layout() {
                   </li>
                   <li style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                     <span className="va-mono" style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: ACCENT, flexShrink: 0 }}>WEB</span>
-                    <span style={{ fontSize: 13, color: 'rgba(240,238,233,0.7)' }}>yyzconcrete.com</span>
+                    <span style={{ fontSize: 13, color: 'rgba(240,238,233,0.7)' }}>www.yyzconcrete.com</span>
                   </li>
                 </ul>
               </address>

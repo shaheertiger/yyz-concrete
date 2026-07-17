@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 
-const SITE = 'https://yyzconcrete.com';
+const SITE = 'https://www.yyzconcrete.com';
 
 export function makeBreadcrumb(crumbs) {
   return {
