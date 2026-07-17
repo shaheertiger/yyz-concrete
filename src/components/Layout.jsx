@@ -124,7 +124,7 @@ export default function Layout() {
                   </li>
                   <li style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                     <span className="va-mono" style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', color: ACCENT, flexShrink: 0 }}>WEB</span>
-                    <span style={{ fontSize: 13, color: 'rgba(240,238,233,0.7)' }}>yyzconcrete.com</span>
+                    <span style={{ fontSize: 13, color: 'rgba(240,238,233,0.7)' }}>www.yyzconcrete.com</span>
                   </li>
                 </ul>
               </address>
@@ -162,6 +162,7 @@ export default function Layout() {
                   { label: 'Concrete Driveways',            href: '/concrete-driveway-toronto/' },
                   { label: 'Concrete Repair',               href: '/concrete-repair-toronto/' },
                   { label: 'Ready-Mix Delivery',            href: '/ready-mix-concrete-delivery-toronto/' },
+                  { label: 'Ready-Mix Pricing',             href: '/ready-mix-concrete-prices-toronto/' },
                   { label: 'Concrete Slabs',                href: '/concrete-slab-toronto/' },
                   { label: 'Concrete Patios',               href: '/concrete-slab-toronto/' },
                   { label: 'Stamped Concrete',              href: '/stamped-concrete-toronto/' },
@@ -180,10 +181,21 @@ export default function Layout() {
               <div className="va-mono" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', color: ACCENT, marginBottom: 16 }}>SERVICE AREAS</div>
               <ul className="va-body" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {[
-                  'Toronto', 'Etobicoke', 'Mississauga', 'Brampton',
-                  'Vaughan', 'North York', 'Scarborough', 'Markham',
-                  'Oakville', 'Milton', 'GTA',
-                ].map((area) => (
+                  { label: 'Toronto',        href: '/ready-mix-concrete-delivery-toronto/' },
+                  { label: 'Etobicoke',      href: '/ready-mix-concrete-etobicoke/' },
+                  { label: 'Mississauga',    href: '/ready-mix-concrete-mississauga/' },
+                  { label: 'Brampton',       href: '/concrete-delivery-brampton/' },
+                  { label: 'Vaughan',        href: '/ready-mix-concrete-vaughan/' },
+                  { label: 'North York',     href: '/concrete-delivery-north-york/' },
+                  { label: 'Scarborough',    href: '/ready-mix-concrete-scarborough/' },
+                  { label: 'Markham',        href: '/concrete-delivery-markham/' },
+                  { label: 'Richmond Hill',  href: '/concrete-delivery-richmond-hill/' },
+                ].map(({ label, href }) => (
+                  <li key={label} style={{ padding: '5px 0', borderBottom: 'solid 1px rgba(240,238,233,0.06)' }}>
+                    <Link to={href} style={{ fontSize: 13, color: 'rgba(240,238,233,0.65)', textDecoration: 'none' }} className="va-link">{label}</Link>
+                  </li>
+                ))}
+                {['Oakville', 'Milton'].map((area) => (
                   <li key={area} style={{ padding: '5px 0', borderBottom: 'solid 1px rgba(240,238,233,0.06)' }}>
                     <span style={{ fontSize: 13, color: 'rgba(240,238,233,0.65)' }}>{area}</span>
                   </li>
