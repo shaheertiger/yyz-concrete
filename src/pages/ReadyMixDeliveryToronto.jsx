@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import QuoteForm from '../components/QuoteForm';
 import VolumeCalc from '../components/VolumeCalc';
 import ServiceMap from '../components/ServiceMap';
@@ -30,9 +31,21 @@ const HOW_TO_ORDER = [
 ];
 
 const DELIVERY_AREAS = [
-  'Toronto', 'Etobicoke', 'North York', 'Scarborough', 'Mississauga',
-  'Brampton', 'Vaughan', 'Markham', 'Richmond Hill', 'Oakville',
-  'Burlington', 'Ajax', 'Pickering', 'Newmarket', 'Aurora',
+  ['Toronto', null],
+  ['Etobicoke', '/ready-mix-concrete-etobicoke/'],
+  ['North York', '/concrete-delivery-north-york/'],
+  ['Scarborough', '/ready-mix-concrete-scarborough/'],
+  ['Mississauga', '/ready-mix-concrete-mississauga/'],
+  ['Brampton', '/concrete-delivery-brampton/'],
+  ['Vaughan', '/ready-mix-concrete-vaughan/'],
+  ['Markham', '/concrete-delivery-markham/'],
+  ['Richmond Hill', '/concrete-delivery-richmond-hill/'],
+  ['Oakville', null],
+  ['Burlington', null],
+  ['Ajax', null],
+  ['Pickering', null],
+  ['Newmarket', null],
+  ['Aurora', null],
 ];
 
 const FAQS = [
@@ -170,9 +183,13 @@ export default function ReadyMixDeliveryToronto() {
           <div className="va-mono" style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', color: ACCENT, marginBottom: 14 }}>◆ 04 / DELIVERY AREAS</div>
           <h2 className="va-disp" style={{ fontSize: mobile ? 48 : 80, margin: '0 0 32px' }}>GTA-wide delivery.</h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 0, border: `1px solid ${BORDER}`, marginBottom: 24 }}>
-            {DELIVERY_AREAS.map((area) => (
+            {DELIVERY_AREAS.map(([area, href]) => (
               <div key={area} style={{ padding: '14px 24px', borderRight: `1px solid ${BORDER}`, borderBottom: `1px solid ${BORDER}` }}>
-                <span className="va-body" style={{ fontSize: 15, fontWeight: 600 }}>{area}</span>
+                {href ? (
+                  <Link to={href} style={{ fontSize: 15, fontWeight: 600, color: FG, textDecoration: 'none' }} className="va-body va-link">{area}</Link>
+                ) : (
+                  <span className="va-body" style={{ fontSize: 15, fontWeight: 600 }}>{area}</span>
+                )}
               </div>
             ))}
           </div>
@@ -220,7 +237,7 @@ export default function ReadyMixDeliveryToronto() {
           ))}
         </div>
         <p className="va-body" style={{ fontSize: 14, color: MUTED, marginTop: 24, lineHeight: 1.6 }}>
-          Pouring it yourself? See our <a href="/concrete-slab-toronto/" style={{ color: ACCENT }}>slab specs</a> or hire our <a href="/concrete-contractor-toronto/" style={{ color: ACCENT }}>full-service contracting</a> crew instead.
+          Wondering what it'll cost? See <a href="/ready-mix-concrete-prices-toronto/" style={{ color: ACCENT }}>how pricing works</a>. Pouring it yourself? See our <a href="/concrete-slab-toronto/" style={{ color: ACCENT }}>slab specs</a> or hire our <a href="/concrete-contractor-toronto/" style={{ color: ACCENT }}>full-service contracting</a> crew instead.
         </p>
       </section>
 
